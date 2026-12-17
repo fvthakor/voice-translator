@@ -1,23 +1,62 @@
-# 🎙️ Real-Time Voice Translator
+# 🎙️ Real-Time Voice Translator & Audio Call
 
-A real-time voice translation application using Node.js with Socket.IO for WebSocket communication and Python for speech recognition and translation.
+A comprehensive real-time communication application featuring voice translation and live audio calling using Node.js with Socket.IO and Python.
+
+## 🎉 NEW: Real-Time Translation During Calls!
+
+This application now includes **real-time language translation** during audio calls! Speak in your language and others hear it translated to their preferred language.
+
+**Quick Access**:
+- **Main Translator**: `http://localhost:3000`
+- **Audio Call with Translation**: `http://localhost:3000/call.html` 📞🌐
+
+---
 
 ## Features
 
+### Voice Translation
 - **Real-time voice translation** - Speak in one language and get instant translation
 - **Text translation mode** - Alternative mode for text-based translation
 - **Multiple languages** - Support for 12+ languages including English, Spanish, French, German, Chinese, Japanese, and more
 - **Beautiful UI** - Modern, responsive web interface
-- **Socket.IO integration** - Real-time bidirectional communication
 - **Speech recognition** - Powered by Google Speech Recognition API
 - **Translation** - Using Google Translate API
+
+### 📞 Real-Time Audio Call
+- **WebRTC peer-to-peer** audio streaming
+- **Room-based system** - Create or join rooms with custom IDs
+- **Multi-language support** - Each user can select their language
+- **Audio indicators** - Visual feedback showing who's speaking
+- **Call controls** - Mute/unmute and end call
+- **Live captions** - Optional real-time speech-to-text
+- **Low latency** - Direct audio connection between users
+- **Echo cancellation** - High-quality audio processing
+
+### 📝 Real-Time Transcription
+- **Live speech-to-text** during calls
+- **3-second intervals** - Fast real-time processing
+- **Speaker identification** - Shows who said what
+- **Auto-scrolling captions** - Always see latest
+- **Toggle on/off** - Control when transcribing
+- **Multi-user** - Everyone's speech transcribed
+- **Color-coded** - Visual distinction of caption types
+- **Timestamps** - Track when things were said
+
+### 🌐 Real-Time Translation (NEWEST!)
+- **Bidirectional translation** - Each user speaks their language
+- **Automatic translation** - Transcriptions translated to target language
+- **Visual indicators** - Green for translations, blue for original
+- **Original text reference** - See both translated and original
+- **Language bridging** - Hindi speaker + English speaker = seamless conversation
+- **Smart routing** - Each user gets personalized translations
+- **12+ languages** - All Google Translate supported languages
 
 ## Technologies
 
 - **Backend:** Node.js, Express, Socket.IO
-- **Frontend:** HTML5, CSS3, JavaScript
+- **Frontend:** HTML5, CSS3, JavaScript, WebRTC
 - **Python Services:** SpeechRecognition, googletrans
-- **Audio Processing:** Web Audio API, MediaRecorder API
+- **Audio Processing:** Web Audio API, MediaStream API, RTCPeerConnection
 
 ## Prerequisites
 
@@ -92,8 +131,14 @@ npm run dev
 
 2. Open your browser and navigate to:
 
+**Main Translator**:
 ```
 http://localhost:3000
+```
+
+**Audio Call** (NEW!):
+```
+http://localhost:3000/call.html
 ```
 
 ### Using the Application
@@ -115,6 +160,32 @@ http://localhost:3000
 4. Click **"Translate Text"**
 5. View the translation result
 
+#### 📞 Real-Time Audio Call Mode (NEW!):
+
+1. Navigate to `http://localhost:3000/call.html`
+2. Enter your **name** (e.g., "Alice")
+3. Enter or note the **Room ID** (auto-generated or custom)
+4. Select **Your Language (What you speak)** (e.g., Hindi)
+5. Select **Translate To (What you want to hear)** (e.g., English)
+6. Click **"Join Room"**
+7. **Share the Room ID** with others to join
+8. When someone joins, you'll be connected!
+9. Click **"Start Transcription"** (📝) to enable live captions with translation
+10. Use **mute button** (🎤) to mute/unmute
+11. Use **end call button** (📞) to leave
+
+**Translation Example**:
+- User A: Speaks Hindi, Translate To: English
+- User B: Speaks English, Translate To: Hindi
+- Result: Real-time bidirectional translation! 🌐
+
+**Tips for Audio Calls**:
+- Use headphones to prevent echo
+- Ensure stable internet connection
+- Grant microphone permissions when prompted
+- Test with two browser tabs/windows first
+- Enable transcription to see real-time translations
+
 ## Supported Languages
 
 - English (en)
@@ -134,16 +205,21 @@ http://localhost:3000
 
 ```
 voice-translete/
-├── server.js              # Node.js Express + Socket.IO server
+├── server.js              # Node.js Express + Socket.IO server with WebRTC signaling
 ├── translator.py          # Python speech recognition & translation
 ├── text_translator.py     # Python text translation service
 ├── package.json           # Node.js dependencies
 ├── requirements.txt       # Python dependencies
 ├── .gitignore            # Git ignore file
 ├── README.md             # This file
+├── CALL_FEATURE.md       # 📞 Audio call feature documentation
+├── CALL_QUICKSTART.md    # 📞 Quick start guide for calls
+├── SUCCESS.md            # 📞 Success summary
 └── public/
-    ├── index.html        # Frontend HTML
-    └── app.js            # Frontend JavaScript
+    ├── index.html        # Frontend HTML (main translator)
+    ├── app.js            # Frontend JavaScript (main translator)
+    ├── call.html         # 📞 Audio call interface (NEW!)
+    └── call.js           # 📞 WebRTC call logic (NEW!)
 ```
 
 ## How It Works
@@ -203,6 +279,14 @@ voice-translete/
 - Save translation history
 - Support for file upload (audio files)
 - Real-time streaming translation
+- Translation confidence scores
+- Custom vocabulary/glossary support
+
+## 📚 Additional Documentation
+
+- **[Real-Time Translation Feature Guide](TRANSLATION_FEATURE.md)** - Detailed guide on using real-time translation during calls
+- **[Audio Call Feature Documentation](CALL_FEATURE.md)** - Complete documentation for the audio call feature
+- **[Transcription Feature Guide](TRANSCRIPTION.md)** - How to use live transcription
 
 ## License
 

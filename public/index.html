@@ -218,6 +218,12 @@
             Connecting to server...
         </div>
 
+        <div style="text-align: center; margin-bottom: 20px;">
+            <a href="call.html" style="display: inline-block; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: transform 0.2s;">
+                📞 Start Real-Time Audio Call
+            </a>
+        </div>
+
         <div class="mode-selector">
             <button id="voiceModeBtn" class="active">Voice Mode</button>
             <button id="textModeBtn">Text Mode</button>
@@ -279,7 +285,7 @@
         <div class="results" id="results"></div>
     </div>
 
-    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://glorious-moccasin-romantic.ngrok-free.app/socket.io/socket.io.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.0/lame.min.js"></script>
     <script src="app.js"></script>
 </body>
