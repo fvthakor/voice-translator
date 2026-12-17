@@ -1,5 +1,5 @@
 // Socket.IO connection
-const socket = io();
+const socket = io('https://glorious-moccasin-romantic.ngrok-free.app');
 
 // DOM elements
 const recordBtn = document.getElementById('recordBtn');
